@@ -1,0 +1,57 @@
+---
+title: "winter workspace provision clean"
+description: "Run the clean commands of feature envs"
+editUrl: "https://github.com/c5xlabs/winter-workspace/blob/v0.1.0-rc.1/crates/core/topics/provision/clean.md"
+sidebar:
+  label: "provision clean"
+---
+
+Type `winter workspace` where this page says `winter-workspace`, which is the program it runs.
+
+`winter-workspace provision clean <PATTERNS>... --confirm-clean` runs the `clean` command of each handler of the `[provision]` table, for the
+feature envs the patterns select. It runs only declared `clean` commands: a handler without one is left out silently,
+and is warned about only when `--name` selects it. See [`winter-workspace context env/clean`](/workspace/reference/env/clean/) for removing untracked
+files from worktrees.
+
+The stages run in the order `dependency`, `resource`, `data`, and the scopes and working directories are those of
+`provision`. Every command is a fresh `sh -c` with the permissions of the caller; the directory is where it starts, not
+a limit on what it can reach. A failed `clean` command does not hold back the later handlers.
+
+A workspace-scope handler is shared by every feature env, so its `clean` runs only under `--name workspace.<name>`;
+without it, a workspace-scope handler that declares `clean` is skipped with a warning. Applying cleanup requires
+`--confirm-clean`; a dry run needs no confirmation. For example, preview cleanup with
+`winter-workspace provision clean alpha --dry-run`, then add `--confirm-clean` in place of `--dry-run` to run it.
+
+## Options
+
+- `--stage <STAGE>` runs one stage.
+- `--name <SCOPE.NAME>` runs one named handler; the scope is `workspace`, `feature`, or `worktree`.
+- `--no-service-check` skips the check of the services a stage requires, which otherwise starts only the named
+  services that are not running and leaves them running.
+- `--dry-run` reports what would run, runs no command, and starts no service.
+- `--json` prints one event per line.
+
+Selection, the exit codes, and what Ctrl-C does are those of `provision`.
+
+Read [`winter-workspace context provision`](/workspace/reference/provision/) for them, and [`winter-workspace context safety`](/workspace/reference/safety/) before you run a destructive
+command.
+
+## Help
+
+```text
+Run the configured provisioning cleanup handlers
+
+Usage: winter-workspace provision clean [OPTIONS] <PATTERNS>...
+
+Arguments:
+  <PATTERNS>...  Feature env names or globs
+
+Options:
+      --stage <STAGE>      Run one stage in place of the chain [possible values: dependency, resource, data]
+      --name <SCOPE.NAME>  Run one named handler
+      --no-service-check   Do not check the services a stage requires
+      --confirm-clean      Confirm that cleanup handlers may run; required unless --dry-run
+      --dry-run            Report what would run, and run nothing
+      --json               Print each event as one line of JSON
+  -h, --help               Print help
+```

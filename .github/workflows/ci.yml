@@ -22,8 +22,18 @@ jobs:
         run: uvx rumdl@0.2.54 check .
 
   build:
-    name: Build
+    name: Build (${{ matrix.base }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The path the site is served under today, and one it can move to: a link that assumes either breaks here.
+        include:
+          - { base: /winter-docs, out: ./dist }
+          - { base: /docs, out: ./dist/docs }
+    env:
+      DOCS_BASE: ${{ matrix.base }}
+      DOCS_OUT: ${{ matrix.out }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,3 +45,27 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Build
         run: npm run build
+      - name: Check links
+        run: npm run check:links
+
+  imported:
+    name: Imported pages
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install winter
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL https://github.com/c5xlabs/winter/releases/latest/download/winter-x86_64-unknown-linux-musl.tar.xz |
+            tar -xJ -C "$RUNNER_TEMP/bin" --strip-components=1 winter-x86_64-unknown-linux-musl/winter
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Import
+        run: npm run sync
+      # A page edited by hand, or a pin moved without an import, shows up here.
+      - name: Compare with the committed pages
+        run: git add --all && git diff --cached --exit-code --stat

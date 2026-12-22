@@ -3,10 +3,17 @@ title: Agentic Development Patterns
 description: Implementation-independent design patterns for agentic systems — dependency inversion, single responsibility, open/closed context design, context derivation, derived delivery policy, and closed feedback loops.
 ---
 
+:::note
+
+On this page, winter-context means the [archived repository](/ecosystem/winter-context/#the-archived-version), not the
+current one of the same name.
+
+:::
+
 The patterns on this page are not specific to any particular agent team, language, or toolchain. They describe
 structural properties that make agentic systems coherent, evolvable, and correct.
-[winter-workflow](/winter-docs/examples/winter-workflow/) is used as a worked example throughout; it is not the
-definition of the patterns.
+[winter-workflow](/ecosystem/winter-workflow/) is used as a worked example throughout; it is not the definition of the
+patterns.
 
 ## Dependency inversion
 
@@ -17,7 +24,7 @@ an acceptable commit message — it discovers those facts from the target's own 
 keeps the methodology valid across projects. An operation that embeds facts it cannot control drifts as soon as those
 facts change; one that reads them from the target stays current automatically.
 
-See [Facts versus methodology](/winter-docs/conventions/canon/) in Canon for the principle behind this.
+See [Facts versus methodology](/conventions/canon/) in Canon for the principle behind this.
 
 ## Single responsibility
 
@@ -58,8 +65,8 @@ In practice, an entry point routes to the target-owned fact or invariant relevan
 separately routes to its reusable operations; winter-workflow keeps those under `methodology/` and loads them through
 skill or agent adapters. Agents that do not touch the database do not read database conventions. Agents that do not push
 do not read delivery conventions until delivery begins. The structure is the context architecture; the
-[four Canon levers](/winter-docs/conventions/canon/) — observability, testability, discoverability, and pluggability —
-determine how well that architecture performs.
+[four Canon levers](/conventions/canon/) — observability, testability, discoverability, and pluggability — determine how
+well that architecture performs.
 
 ## Delivery as derived policy
 
@@ -81,16 +88,19 @@ A developer agent that writes a failing test, runs it, reads the failure, and fi
 loop. A harness-reviewer that reads the diff and the project's harness conventions to produce structured findings closes
 the review loop without human mediation.
 
-Closing feedback loops requires observability and testability — two of the
-[four Canon levers](/winter-docs/conventions/canon/). An agent that cannot run the application, cannot observe its
-state, or cannot read structured error output must defer to a human at each step, breaking the loop.
+Closing feedback loops requires observability and testability — two of the [four Canon levers](/conventions/canon/). An
+agent that cannot run the application, cannot observe its state, or cannot read structured error output must defer to a
+human at each step, breaking the loop.
 
-Winter-workflow's `/wf-pre-push` illustrates a closed review loop: its session adapter invokes reusable review
+Winter-workflow's `/wf-pre-release` illustrates a closed review loop: its session adapter invokes reusable review
 methodology, fans out isolated-runtime reviewer adapters over the unpushed range, synthesises one advisory summary, and
 reports findings before the push. Which reviewers run depends on what the target has, derived from the target's own
 harness.
 
-:::note[Canonical source] [`winter-workflow`](https://github.com/paul-gross/winter-workflow) (reusable procedures and
-adapters as worked examples) and [`winter-context`](https://github.com/paul-gross/winter-context) (winter-ecosystem
-feature-delivery and artifact-packaging facts and defaults). Adopter guide:
-[winter-workflow example](/winter-docs/examples/winter-workflow/). :::
+:::note[Canonical source]
+
+[`winter-workflow`](https://github.com/paul-gross/winter-workflow) (reusable procedures and adapters as worked examples)
+and [`winter-context`](https://github.com/paul-gross/winter-context) (winter-ecosystem feature-delivery and
+artifact-packaging facts and defaults). Adopter guide: [winter-workflow example](/ecosystem/winter-workflow/).
+
+:::
