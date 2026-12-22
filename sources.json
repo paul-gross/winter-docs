@@ -1,0 +1,12 @@
+{
+  "workspace": {
+    "repo": "https://github.com/c5xlabs/winter-workspace",
+    "ref": "v0.1.0-rc.1",
+    "version": "0.1.0-rc.1"
+  },
+  "fleet": {
+    "repo": "https://github.com/paul-gross/blizzard",
+    "ref": "v0.7.0",
+    "version": "0.7.0"
+  }
+}
