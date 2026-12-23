@@ -25,5 +25,6 @@ With lazy.nvim:
 }
 ```
 
-It needs Neovim 0.10 or newer and `winter` on your `PATH`. Run `:checkhealth winter` to check the installation. The
-[README](https://github.com/c5xlabs/winter-nvim) covers the commands, keys and options.
+It needs Neovim 0.10 or newer and `winter` on your `PATH`. Run `:checkhealth winter` to check the installation.
+`:help winter` lists every command, key and option, and the [README](https://github.com/c5xlabs/winter-nvim) shows what
+you can do with it.
