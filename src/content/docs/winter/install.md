@@ -42,8 +42,9 @@ winter workspace --version
 
 ## Install the Fleet clients
 
-The Fleet clients are published in a repository that the launcher doesn't look in by default yet, so they take a few
-more steps. [Winter Fleet's quick start](/fleet/quick-start/#install-the-clients) has them.
+`winter install hub <version>` and `winter install runner <version>` fetch the Fleet clients.
+[Winter Fleet's quick start](/fleet/quick-start/#install-the-clients) shows how to select the versions, and sets up the
+services they talk to.
 
 ## Uninstall
 
