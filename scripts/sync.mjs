@@ -157,8 +157,9 @@ function fleet() {
 	const topicId = (path) => path.slice(topicRoot.length + 1).replace(/\.md$/, '').replace(/(^|\/)index$/, '');
 	const topicPage = (id) => `/fleet/guide/${id ? `${id}/` : ''}`;
 
-	// Contributor documentation stays in the repository.
-	const skipped = new Set(['docs/index.md', 'docs/ci.md']);
+	// Contributor documentation stays in the repository, and so does the overview, whose pictures are not imported:
+	// this site's own concepts page covers it.
+	const skipped = new Set(['docs/index.md', 'docs/ci.md', 'docs/overview.md']);
 	const documents = product
 		.list('docs')
 		.filter((path) => /^docs\/([^/]+|deployment\/.*)\.md$/.test(path) && !skipped.has(path));
