@@ -1,29 +1,14 @@
 # ❄️ winter-docs
 
-The source of the documentation site for [Winter](https://github.com/c5xlabs/winter), a platform of agentic development
-tools: the `winter` launcher, [Winter Workspace](https://github.com/c5xlabs/winter-workspace) and
-[Winter Fleet](https://github.com/c5xlabs/winter-fleet). The site is published at
-<https://paul-gross.github.io/winter-docs/>.
+The documentation of [Winter](https://github.com/c5xlabs/winter) has moved to <https://winter.c5xlabs.com/docs/>.
 
-## 🚀 Getting started
+To change it, go to [c5xlabs/sites](https://github.com/c5xlabs/sites), whose
+[guide to the documentation pages](https://github.com/c5xlabs/sites/blob/master/context/documentation.md) says where
+each page is edited.
 
-Requires Node 22+ (see `engines` in `package.json`).
-
-```sh
-npm install       # install dependencies
-npm run dev       # serve at http://localhost:4321/winter-docs/
-npm run build     # output the static site to dist/
-npm run preview   # preview the production build locally
-```
-
-It is built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/). A production build also
-emits `llms.txt`, `llms-full.txt`, and `llms-small.txt` via the
-[`starlight-llms-txt`](https://github.com/delucis/starlight-llms-txt) plugin, so agents can consume the docs.
-
-## Contributing
-
-winter-docs is built by its maintainers and the agents they run. Ideas and suggestions are very welcome.
-[CONTRIBUTING.md](./CONTRIBUTING.md) says how a change lands here.
+This repository only keeps old links working. Each file in `pages/` forwards an address under
+<https://paul-gross.github.io/winter-docs/> to the matching page of the new site, and keeps the section the link names.
+GitHub Pages publishes that folder as it is. The earlier documentation is in this repository's history.
 
 ## License
 

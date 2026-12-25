@@ -6,12 +6,5 @@
     "strongKind": "asterisks",
     "unorderedListKind": "dashes"
   },
-  "excludes": [
-    "src/content/docs/workspace/reference/**",
-    "src/content/docs/workspace/demos/**",
-    "src/content/docs/fleet/guide/**",
-    "src/content/docs/fleet/operate/**",
-    "src/content/docs/fleet/reference/**"
-  ],
   "plugins": ["https://plugins.dprint.dev/markdown-0.22.1.wasm"]
 }
